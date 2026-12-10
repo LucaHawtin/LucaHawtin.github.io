@@ -47,7 +47,7 @@
       const context = canvas.getContext('2d');
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
       context.imageSmoothingQuality = 'high';
-      context.drawImage(img, (w - iw) / 2, (h - ih) / 2 - h * 0.04, iw, ih);
+      context.drawImage(img, (w - iw) / 2, (h - ih) / 2 - h * Number(section.dataset.lift ?? 0.04), iw, ih);
     }
 
     const part = frames.length > 1 ? n / (frames.length - 1) : 0;
