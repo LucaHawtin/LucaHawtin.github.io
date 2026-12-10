@@ -1,0 +1,44 @@
+/* Home page scroll effects. Everything is behind .sx, which js/scroll.js only adds
+   when the screen is tall enough and the visitor allows motion. */
+
+
+/* stacking interest cards */
+.sx #interests .card-grid { display: block; max-width: 900px; margin: 0 auto; }
+.sx #interests .hobby-card {
+  position: sticky; top: calc(68px + var(--i) * 16px);
+  display: flex; flex-direction: column;
+  height: calc(100vh - 124px); max-height: 760px;
+  margin-bottom: 30vh;
+  transform: scale(var(--s, 1)); transform-origin: top center;
+  transition: none;
+}
+.sx #interests .hobby-card:last-child { margin-bottom: 0; }
+.sx #interests .hobby-card:hover { transform: scale(var(--s, 1)); }
+.sx #interests .hobby-photo-frame { flex: 1; min-height: 0; aspect-ratio: auto; }
+.sx #interests .hobby-photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+/* sideways featured projects */
+.sx .sx-glide { padding: 0; }
+.sx .sx-glide-stage {
+  position: sticky; top: 52px; height: calc(100vh - 52px); overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.sx .sx-glide .section-head { margin: 0 auto 1rem !important; padding: 0 1.5rem; } /* beats the inline style */
+.sx .sx-glide .section-head p { margin-top: 0.3rem; }
+.sx .sx-glide .sx-viewport { max-width: none; width: 100%; }
+.sx .sx-glide .project-grid {
+  display: flex; width: max-content; padding: 6px max(1.5rem, calc((100vw - var(--max-width)) / 2));
+  will-change: transform;
+}
+.sx .sx-glide .project-card { width: min(80vw, 420px); flex: none; }
+.sx .sx-glide .card-photo-frame { aspect-ratio: auto; height: clamp(110px, calc(100vh - 530px), 300px); }
+.sx .sx-glide .card-content { padding: 1.1rem 1.4rem 1.3rem; }
+.sx .sx-glide .section-head h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); }
+.sx .sx-glide .section-head .eyebrow { margin-bottom: 0.2rem; }
+
+/* short screens: drop the sub-headings so the project photos keep some height */
+@media (max-height: 780px) {
+  .sx .sx-glide .section-head .eyebrow,
+  .sx .sx-glide .section-head p { display: none; }
+  .sx .sx-glide .card-photo-frame { height: clamp(150px, calc(100vh - 465px), 300px); }
+}
