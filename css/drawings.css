@@ -1,0 +1,20 @@
+/* Aluminium page drawings. Without .draw-on (no JS, reduced motion or a very
+   short screen) the sheets are simply shown flat. */
+.draw { position: relative; }
+.draw-stage { box-sizing: border-box; padding: 24px 16px; }
+.draw-box { display: grid; gap: 12px; width: min(100%, 1100px); margin: 0 auto; }
+.draw--deal .draw-box { grid-template-columns: 1fr 1fr; }
+.draw .draw-sheet {
+  display: block; width: 100%; aspect-ratio: 1.4803; margin: 0; padding: 0; border: 0;
+  background: #fff; border-radius: 6px; overflow: hidden; box-shadow: 0 8px 30px rgba(0, 0, 0, .65);
+}
+.draw .draw-sheet img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+.draw-on { height: 260vh; }
+.draw-on .draw-stage {
+  position: sticky; top: 52px; height: calc(100vh - 52px); overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.draw-on .draw-box { display: block; position: relative; width: min(100%, 1200px, calc((100vh - 130px) * 1.48)); aspect-ratio: 1.4803; }
+.draw-on .draw-sheet { position: absolute; top: 0; left: 0; height: 100%; will-change: transform; }
+.draw-on.draw--lift .draw-stage { perspective: 1400px; }
