@@ -18,3 +18,6 @@
 .draw-on .draw-box { display: block; position: relative; width: min(100%, 1200px, calc((100vh - 130px) * 1.48)); aspect-ratio: 1.4803; }
 .draw-on .draw-sheet { position: absolute; top: 0; left: 0; height: 100%; will-change: transform; }
 .draw-on.draw--lift .draw-stage { perspective: 1400px; }
+
+/* drawings do not zoom on hover */
+.draw .draw-sheet:hover img { transform: none; }
