@@ -50,17 +50,15 @@
       strip.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; });
       distance = Math.max(0, strip.scrollWidth - root.clientWidth);
       // the whole block (about, projects, coursework) holds still while the projects
-      // slide sideways. Size the card photos so the stats above and the coursework
-      // heading below fit on screen with the cards, within 180-300px.
+      // slide sideways. The card photos keep their full height (Luca wants them tall);
+      // drop the sub-headings if the stats, cards and coursework heading don't all fit.
       const vh = window.innerHeight;
       const room = vh - 52 - 32;
       const photo = strip.querySelector('.card-photo-frame');
       const spare = () => room - (below.getBoundingClientRect().bottom - above.getBoundingClientRect().top - photo.offsetHeight);
       stage.style.removeProperty('--sx-photo');
       stage.classList.remove('sx-tight');
-      let fit = spare();
-      if (fit < 180) { stage.classList.add('sx-tight'); fit = spare(); } // drop the sub-headings for room
-      stage.style.setProperty('--sx-photo', `${Math.round(Math.max(160, Math.min(300, fit)))}px`);
+      if (spare() < 180) stage.classList.add('sx-tight'); // drop the sub-headings for room
       const base = held.getBoundingClientRect().top;
       const g0 = above.getBoundingClientRect().top - base;
       const g1 = below.getBoundingClientRect().bottom - base;

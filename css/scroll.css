@@ -31,7 +31,6 @@
   will-change: transform;
 }
 .sx .sx-glide .project-card { width: min(80vw, 420px); flex: none; }
-/* --sx-photo is set by js/scroll.js so the stats and coursework heading fit on screen around the cards */
 .sx .sx-glide .card-photo-frame { aspect-ratio: auto; height: var(--sx-photo, clamp(110px, calc(100vh - 530px), 300px)); }
 .sx .sx-glide .card-content { padding: 1.1rem 1.4rem 1.3rem; }
 .sx .sx-glide .section-head h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); }
