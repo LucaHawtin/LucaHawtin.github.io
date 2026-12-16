@@ -64,7 +64,7 @@ button { font-family: inherit; }
   gap: 2rem;
   text-align: center;
   margin-top: 5rem;       /* Increased from 4rem to push it away from the bio */
-  margin-bottom: 5rem;    /* NEW: Pushes the coursework head down */
+  margin-bottom: 0;
 }
 
 /* ==========================================================================
@@ -419,6 +419,79 @@ button { font-family: inherit; }
 }
 
 /* ==========================================================================
+   COURSES
+   ========================================================================== */
+/* the about section ends with the stat strip; keep the gap down to Featured Projects small */
+.section--about { padding-bottom: 4rem; }
+#featured.section { padding-top: 0; }
+
+.section--compact { padding-top: clamp(2.5rem, 6vw, 4rem); padding-bottom: clamp(2.5rem, 6vw, 4rem); }
+
+#courses .section-head { margin-bottom: 1.75rem; }
+#courses .section-head h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+
+.course-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.course-group {
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+}
+
+.course-group h3 {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.course-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.course-list li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--divider-soft);
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.course-list li:first-child { border-top: none; padding-top: 0; }
+
+.course-code {
+  flex: none;
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+  letter-spacing: 0.04em;
+}
+
+.course-name { color: var(--text); }
+
+.course-note {
+  margin: 0.6rem 0 0;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--divider-soft);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.course-note a { color: var(--accent); }
+
+@media (max-width: 860px) {
+  .course-groups { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
    HOBBY CARDS
    ========================================================================== */
 .card-grid {
@@ -429,13 +502,12 @@ button { font-family: inherit; }
 
 .hobby-card {
   background: var(--bg-card);
-  border: 1px solid var(--divider-soft);
   border-radius: 22px;
   overflow: hidden;
   transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
-.hobby-card:hover { transform: translateY(-6px); border-color: var(--divider); }
+.hobby-card:hover { transform: translateY(-6px); }
 
 .hobby-card .hobby-photo-frame {
   aspect-ratio: 16 / 10;
@@ -449,7 +521,6 @@ button { font-family: inherit; }
   transition: transform 0.4s ease;
 }
 
-.hobby-card:hover .hobby-photo-frame img { transform: scale(1.04); }
 
 .hobby-card .hobby-content {
   padding: 1.75rem 1.85rem 2rem;
@@ -534,7 +605,6 @@ button { font-family: inherit; }
 
 .spec-grid .spec {
   background: var(--bg-card);
-  border: 1px solid var(--divider-soft);
   border-radius: 16px;
   padding: 1rem 1.2rem;
 }
@@ -641,9 +711,6 @@ button { font-family: inherit; }
   background: rgba(0, 0, 0, 0.06);
 }
 
-.gallery-item:hover img {
-  transform: scale(1.03);
-}
 
 /* video / youtube — a slim ring rather than a solid disc */
 .gallery-item[data-type="video"] .thumb-frame::after,
@@ -818,14 +885,12 @@ button { font-family: inherit; }
   display: flex;
   flex-direction: column;
   background: var(--bg-card);
-  border: 1px solid var(--divider-soft);
   border-radius: 20px;
   overflow: hidden;
   transition: border-color 0.25s ease, transform 0.25s ease;
 }
 
 .project-card:hover {
-  border-color: var(--divider);
   transform: translateY(-4px);
 }
 
@@ -841,9 +906,6 @@ button { font-family: inherit; }
   transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.project-card:hover .card-photo-frame img {
-  transform: scale(1.045);
-}
 
 .project-card .card-content {
   padding: 1.6rem 1.75rem 1.85rem;
@@ -920,12 +982,10 @@ button { font-family: inherit; }
   text-align: center;
   padding: 2.5rem 1.75rem;
   color: var(--text-tertiary);
-  border-style: dashed;
 }
 
 .project-card--placeholder:hover {
   transform: none;
-  border-color: var(--divider-soft);
 }
 
 .project-card--placeholder .card-kind { color: var(--text-tertiary); }
@@ -1022,7 +1082,6 @@ button { font-family: inherit; }
   position: relative;
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--divider-soft);
 }
 
 .lightbox-media {
@@ -1338,9 +1397,7 @@ button:focus-visible {
 .photo-pin-frame {
   border-radius: 10px;
   overflow: hidden;
-  border: 1px solid var(--divider-soft);
   background: var(--bg-card);
-  transition: border-color 0.25s ease;
 }
 
 .photo-pin-frame img {
@@ -1350,8 +1407,6 @@ button:focus-visible {
   transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.photo-pin:hover .photo-pin-frame { border-color: var(--divider); }
-.photo-pin:hover .photo-pin-frame img { transform: scale(1.04); }
 
 .photo-pin-caption {
   display: block;
@@ -1368,7 +1423,6 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-style: dashed;
   background: transparent;
 }
 
@@ -1408,7 +1462,6 @@ button:focus-visible {
 
 .confirm-modal-box {
   background: var(--bg-card);
-  border: 1px solid var(--divider-soft);
   border-radius: 16px;
   max-width: 420px;
   width: 100%;
@@ -1645,3 +1698,32 @@ button:focus-visible {
   .report-article .inline-pair .inline-fig,
   .report-article .inline-pair--trio .inline-fig { flex: none; width: 100%; }
 }
+
+/* ==========================================================================
+   CAD hover zoom: only CAD images (class "cad") zoom on hover; photos stay
+   still, and project cards never zoom. To zoom without cutting anything off, a CAD image rests slightly
+   smaller than its frame and grows to exactly fill it on hover. The frame
+   is filled with the image's own background colour so the gap at rest
+   can't be seen: black for the renders, white for "cad-white" images.
+   ========================================================================== */
+.gallery-item.cad .thumb-frame,
+.photo-pin.cad .photo-pin-frame,
+.hobby-card.cad .hobby-photo-frame { background: #000; }
+
+.gallery-item.cad-white .thumb-frame,
+.photo-pin.cad-white .photo-pin-frame,
+.hobby-card.cad-white .hobby-photo-frame { background: #fff; }
+
+.gallery-item.cad .thumb-frame img { transform: scale(0.97); }
+.photo-pin.cad .photo-pin-frame img,
+.hobby-card.cad .hobby-photo-frame img { transform: scale(0.962); }
+
+.gallery-item.cad:hover .thumb-frame img,
+.photo-pin.cad:hover .photo-pin-frame img,
+.hobby-card.cad:hover .hobby-photo-frame img { transform: none; }
+
+/* engineering drawings (class "square" on the gallery item): square corners on the
+   page and in the zoomed view, where main.js adds .lightbox--sheet */
+.gallery-item.square,
+.gallery-item.square .thumb-frame { border-radius: 0; }
+.lightbox.lightbox--sheet .lightbox-inner { border-radius: 0; border: 0; }

@@ -42,8 +42,8 @@
 }
 </script>
 
-<link rel="stylesheet" href="css/style.css?v=20261028j">
-<link rel="stylesheet" href="css/scroll.css?v=20261210e">
+<link rel="stylesheet" href="css/style.css?v=20261216g">
+<link rel="stylesheet" href="css/scroll.css?v=20261216b">
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-04SLD2YV0Y"></script>
@@ -84,7 +84,10 @@
   </div>
 </header>
 
-<section class="section reveal">
+<!-- about, featured projects and coursework are held on screen together while the projects slide (js/scroll.js) -->
+<div class="sx-hold"><div class="sx-hold-body">
+
+<section class="section section--about reveal">
   <div class="section-inner">
     <div class="about-grid">
       <img class="portrait" src="assets/profile.jpg" alt="Portrait" width="1563" height="1920" decoding="async" loading="eager" fetchpriority="high">
@@ -253,6 +256,43 @@
   </div>
 </section>
 
+<section id="courses" class="section section--alt section--compact reveal">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="eyebrow">Courses</span>
+      <h2>Final Year Courses</h2>
+    </div>
+
+    <div class="course-groups">
+      <div class="course-group">
+        <h3>Semester One</h3>
+        <ul class="course-list">
+          <li><span class="course-code">ENGR401</span><span class="course-name">Computational Fluid Dynamics</span></li>
+          <li><span class="course-code">ENME401</span><span class="course-name">Mechanical Systems Design</span></li>
+          <li><span class="course-code">ENME417</span><span class="course-name">Advanced Composite, Polymeric and Ceramic Materials</span></li>
+        </ul>
+      </div>
+      <div class="course-group">
+        <h3>Semester Two</h3>
+        <ul class="course-list">
+          <li><span class="course-code">ENME404</span><span class="course-name">Aerodynamics and Ground Vehicle Dynamics</span></li>
+          <li><span class="course-code">ENME406</span><span class="course-name">Engineering Product Design and Analysis</span></li>
+          <li><span class="course-code">ENME418</span><span class="course-name">Engineering Management and Professional Practice for Mechanical Engineers</span></li>
+        </ul>
+      </div>
+      <div class="course-group">
+        <h3>Whole Year</h3>
+        <ul class="course-list">
+          <li><span class="course-code">ENME408</span><span class="course-name">Honours Research and Development Project</span></li>
+        </ul>
+        <p class="course-note">Team Principal of the <a href="projects/uc-human-powered.html">UC Human Power</a> project, designing and building a human-powered boat to break the water speed record.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div></div>
+
 <section id="interests" class="section section--alt">
   <div class="section-inner">
     <div class="section-head" style="margin-bottom: 4rem;">
@@ -315,8 +355,8 @@
   <p>&copy; 2026 Luca Hawtin. Built with plain HTML, CSS, and JS.</p>
 </footer>
 
-<script src="js/main.js?v=20261030"></script>
+<script src="js/main.js?v=20261216"></script>
 <script src="js/smooth.js?v=20261210"></script>
-<script src="js/scroll.js?v=20261210b"></script>
+<script src="js/scroll.js?v=20261216b"></script>
 </body>
 </html>

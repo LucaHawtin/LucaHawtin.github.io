@@ -676,3 +676,14 @@ function initFigRows() {
   window.addEventListener('resize', layout);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
 }
+
+// ---------------------------------------------------------------------------
+// Drawings marked .square also open in the zoomed view with square corners.
+// (The aluminium page's dealt sheets do the same through drawings.js.)
+// ---------------------------------------------------------------------------
+document.addEventListener('click', (e) => {
+  const item = e.target.closest && e.target.closest('.gallery-item');
+  const lightbox = document.getElementById('lightbox');
+  if (!item || !lightbox || item.classList.contains('draw-sheet')) return;
+  lightbox.classList.toggle('lightbox--sheet', item.classList.contains('square'));
+}, true);

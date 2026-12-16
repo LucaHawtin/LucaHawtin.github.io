@@ -1,0 +1,39 @@
+/* EMTH271: mesh refinement plots step through as the page scrolls, pinned beside the intro text.
+   Without .mesh-on (no JS, reduced motion or a very short screen) the finest-mesh still is shown. */
+.report-article .mesh-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 46%;
+  gap: 2.25rem;
+  align-items: center;
+  margin: 0 0 3.6rem;
+}
+.report-article .mesh-row .fig-text p { margin: 0 0 1.2rem; }
+.report-article .mesh-row .fig-text p:last-child { margin-bottom: 0; }
+.mesh-still { display: block; width: 100%; height: auto; }
+.mesh-canvas, .mesh-readout { display: none; }
+
+.mesh-on.mesh-row { height: 320vh; align-items: stretch; }
+.mesh-on .fig-text,
+.mesh-on .mesh-stage {
+  position: sticky; top: 52px; height: calc(100vh - 52px);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.mesh-on .fig-text { align-self: start; height: auto; min-height: calc(100vh - 52px); } /* grows on short screens instead of overflowing */
+.mesh-on .mesh-still { display: none; }
+.mesh-on .mesh-canvas { display: block; width: 100%; aspect-ratio: 4 / 3; max-height: calc(100vh - 200px); object-fit: contain; }
+.mesh-on .mesh-readout {
+  display: block; margin: 0.6rem 0 0; text-align: center; color: #f5f5f7;
+  font-size: clamp(1.15rem, 2.2vw, 1.6rem); font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+}
+.mesh-readout span { display: block; margin-top: 0.25rem; font-size: 0.6em; font-weight: 400; color: #a1a1a6; letter-spacing: 0; }
+
+/* phones: text first, then the plot pins on its own */
+@media (max-width: 800px) {
+  .report-article .mesh-row { grid-template-columns: 1fr; }
+  .mesh-on.mesh-row { height: auto; }
+  .mesh-on .fig-text { position: static; height: auto; min-height: 0; }
+  .mesh-on .mesh-fig { height: 260vh; }
+}
+
+/* convergence plots: no zoom on hover (like the drawings) */
+.report-article .inline-pair .gallery-item:hover img { transform: none; }

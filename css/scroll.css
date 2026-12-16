@@ -19,10 +19,10 @@
 
 /* sideways featured projects */
 .sx .sx-glide { padding: 0; }
-.sx .sx-glide-stage {
-  position: sticky; top: 52px; height: calc(100vh - 52px); overflow: hidden;
-  display: flex; flex-direction: column; justify-content: center;
-}
+.sx .sx-glide-stage { overflow: hidden; }
+/* the about, featured and coursework sections are held still together while the
+   projects slide; js/scroll.js sets top so the projects sit centred on screen */
+.sx .sx-hold-body { position: sticky; top: 0; }
 .sx .sx-glide .section-head { margin: 0 auto 1rem !important; padding: 0 1.5rem; } /* beats the inline style */
 .sx .sx-glide .section-head p { margin-top: 0.3rem; }
 .sx .sx-glide .sx-viewport { max-width: none; width: 100%; }
@@ -31,14 +31,20 @@
   will-change: transform;
 }
 .sx .sx-glide .project-card { width: min(80vw, 420px); flex: none; }
-.sx .sx-glide .card-photo-frame { aspect-ratio: auto; height: clamp(110px, calc(100vh - 530px), 300px); }
+/* --sx-photo is set by js/scroll.js so the stats and coursework heading fit on screen around the cards */
+.sx .sx-glide .card-photo-frame { aspect-ratio: auto; height: var(--sx-photo, clamp(110px, calc(100vh - 530px), 300px)); }
 .sx .sx-glide .card-content { padding: 1.1rem 1.4rem 1.3rem; }
 .sx .sx-glide .section-head h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); }
 .sx .sx-glide .section-head .eyebrow { margin-bottom: 0.2rem; }
+
+/* not enough height for the stats, the cards and the coursework heading together:
+   drop the sub-headings (js/scroll.js adds .sx-tight) */
+.sx .sx-glide-stage.sx-tight .section-head .eyebrow,
+.sx .sx-glide-stage.sx-tight .section-head p { display: none; }
 
 /* short screens: drop the sub-headings so the project photos keep some height */
 @media (max-height: 780px) {
   .sx .sx-glide .section-head .eyebrow,
   .sx .sx-glide .section-head p { display: none; }
-  .sx .sx-glide .card-photo-frame { height: clamp(150px, calc(100vh - 465px), 300px); }
+  .sx .sx-glide .card-photo-frame { height: var(--sx-photo, clamp(150px, calc(100vh - 465px), 300px)); }
 }
